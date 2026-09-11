@@ -1,0 +1,93 @@
+﻿@model EmpSystem.Models.EmployeeRegistrationViewModel
+@{
+    ViewData["Title"] = "Register Employee";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 border-bottom">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1 fw-bold text-dark"><i class="bi bi-person-plus-fill text-primary me-2"></i>Employee Registration</h4>
+                        <p class="text-muted small mb-0">Insert employee details to add them directly to the company directory.</p>
+                    </div>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i> Back to List
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                {
+                    <div class="alert alert-danger shadow-sm border-0 d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <div>
+                            @foreach (var error in ViewData.ModelState[string.Empty]!.Errors)
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="EmployeeId" class="form-label fw-semibold">Employee ID <span class="text-danger">*</span></label>
+                            <input asp-for="EmployeeId" class="form-control" placeholder="e.g. EMP-105" />
+                            <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+                            <div class="form-text small text-muted">Format must follow EMP-xxx (e.g. EMP-105)</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="FullName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                            <input asp-for="FullName" class="form-control" placeholder="e.g. Alex Mercer" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="Email" class="form-label fw-semibold">Corporate Email <span class="text-danger">*</span></label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="e.g. alex.mercer@company.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Department" class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+                            <select asp-for="Department" class="form-select">
+                                <option value="">-- Select Department --</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Executive">Executive</option>
+                                <option value="Security">Security</option>
+                                <option value="Data & AI">Data & AI</option>
+                                <option value="HR">Human Resources (HR)</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Operations">Operations</option>
+                            </select>
+                            <span asp-validation-for="Department" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Position" class="form-label fw-semibold">Position / Role <span class="text-danger">*</span></label>
+                            <input asp-for="Position" class="form-control" placeholder="e.g. Software Engineer" />
+                            <span asp-validation-for="Position" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-light px-4 border">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                            <i class="bi bi-check-lg me-1"></i> Register Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

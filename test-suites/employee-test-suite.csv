@@ -1,0 +1,12 @@
+﻿TestID,Method,Inputs,Expected
+TC-01,Register,"fullName=Peter Parker; employeeId=EMP-201; email=peter.parker@dailybugle.com; department=Photography; position=Photojournalist",Success: Registration Successful
+TC-02,Register,"fullName=Clark Kent; employeeId=EMP-202; email=clark.kent@dailyplanet.com; department=Editorial; position=Senior Reporter",Success: Registration Successful
+TC-03,Register,"fullName=; employeeId=EMP-203; email=bruce.banner@gamma.org; department=Research; position=Biophysicist",Failed: Full Name is required
+TC-04,Register,"fullName=Diana Prince; employeeId=; email=diana@themyscira.gov; department=Diplomacy; position=Ambassador",Failed: Employee ID is required
+TC-05,Register,"fullName=Barry Allen; employeeId=FAST123; email=barry.allen@ccpd.gov; department=Forensics; position=Scientist",Failed: Employee ID must match EMP-xxx format
+TC-06,Register,"fullName=Hal Jordan; employeeId=EMP-206; email=; department=Aviation; position=Test Pilot",Failed: Email is required
+TC-07,Register,"fullName=Arthur Curry; employeeId=EMP-207; email=invalid-email-address; department=Marine; position=Oceanographer",Failed: Invalid email address format
+TC-08,Register,"fullName=Victor Stone; employeeId=EMP-208; email=victor.stone@star.org; department=; position=Systems Engineer",Failed: Department is required
+TC-09,Register,"fullName=Natasha Romanoff; employeeId=EMP-209; email=natasha@shield.gov; department=Intelligence; position=",Failed: Position is required
+TC-10,Register,"fullName=Duplicate Test; employeeId=EMP-101; email=new.email@test.com; department=Engineering; position=Developer",Failed: Employee ID 'EMP-101' already exists
+TC-11,Register,"fullName=Duplicate Email; employeeId=EMP-211; email=tony.stark@starkenterprises.com; department=Engineering; position=Developer",Failed: Email 'tony.stark@starkenterprises.com' is already registered

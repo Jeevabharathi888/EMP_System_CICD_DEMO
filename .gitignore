@@ -1,0 +1,9 @@
+﻿## Build and output folders
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+*.DotSettings.user
+*.log
